@@ -15,6 +15,9 @@ export FZF_CTRL_R_COMMAND=""
 if [[ -d "${HOME}/.local/share/fzf/shell" ]]; then
   source "${HOME}/.local/share/fzf/shell/completion.zsh"
   source "${HOME}/.local/share/fzf/shell/key-bindings.zsh"
+elif [[ -n ${HOMEBREW_PREFIX:-} && -d "${HOMEBREW_PREFIX}/opt/fzf/shell" ]]; then
+  source "${HOMEBREW_PREFIX}/opt/fzf/shell/completion.zsh"
+  source "${HOMEBREW_PREFIX}/opt/fzf/shell/key-bindings.zsh"
 elif [[ -d /opt/homebrew/opt/fzf/shell ]]; then
   source /opt/homebrew/opt/fzf/shell/completion.zsh
   source /opt/homebrew/opt/fzf/shell/key-bindings.zsh

@@ -1,0 +1,31 @@
+# ==============================================================================
+# ~/.zshrc template for zim-zsh
+# Copy to ~/.zshrc and adjust ZIM_ZSH_DIR to where you cloned this repository.
+# ==============================================================================
+
+# Path to the zim-zsh repository (defaults to ~/.config/zsh if cloned/symlinked there)
+ZIM_ZSH_DIR="${ZIM_ZSH_DIR:-${HOME}/.config/zsh}"
+ZIM_HOME="${ZDOTDIR:-${HOME}}/.zim"
+[[ -f "${ZIM_ZSH_DIR}/zimrc" ]] && ZIM_CONFIG_FILE="${ZIM_ZSH_DIR}/zimrc"
+
+# Download zimfw plugin manager if missing
+if [[ ! -e ${ZIM_HOME}/zimfw.zsh ]]; then
+  if (( ${+commands[curl]} )); then
+    curl -fsSL --create-dirs -o "${ZIM_HOME}/zimfw.zsh" \
+      https://github.com/zimfw/zimfw/releases/latest/download/zimfw.zsh
+  else
+    mkdir -p "${ZIM_HOME}" && wget -nv -O "${ZIM_HOME}/zimfw.zsh" \
+      https://github.com/zimfw/zimfw/releases/latest/download/zimfw.zsh
+  fi
+fi
+
+# Install missing modules, and rebuild ${ZIM_HOME}/init.zsh if missing or outdated
+if [[ ! ${ZIM_HOME}/init.zsh -nt ${ZIM_CONFIG_FILE:-${ZDOTDIR:-${HOME}}/.zimrc} ]]; then
+  source "${ZIM_HOME}/zimfw.zsh" init
+fi
+
+# Load compiled Zimfw init script
+source "${ZIM_HOME}/init.zsh"
+
+# Optional: machine-local extensions (kept outside the repository)
+# [[ -f "${HOME}/.local/zsh-local/init.zsh" ]] && source "${HOME}/.local/zsh-local/init.zsh"

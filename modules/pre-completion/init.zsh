@@ -8,13 +8,15 @@ typeset -U fpath
 for _zim_fpath_dir in \
   "${XDG_CACHE_HOME:-${HOME}/.cache}/zsh/completions" \
   "${HOME}/.zfunc" \
+  ${HOMEBREW_PREFIX:+"${HOMEBREW_PREFIX}/share/zsh/site-functions"} \
+  ${HOMEBREW_PREFIX:+"${HOMEBREW_PREFIX}/share/zsh-completions"} \
   /opt/homebrew/share/zsh/site-functions \
   /opt/homebrew/share/zsh-completions \
   /home/linuxbrew/.linuxbrew/share/zsh/site-functions \
   /usr/local/share/zsh/site-functions \
   "${HOME}/.nix-profile/share/zsh/site-functions"
 do
-  [[ -d "${_zim_fpath_dir}" ]] && fpath=("${_zim_fpath_dir}" $fpath)
+  [[ -n "${_zim_fpath_dir}" && -d "${_zim_fpath_dir}" ]] && fpath=("${_zim_fpath_dir}" $fpath)
 done
 unset _zim_fpath_dir
 
