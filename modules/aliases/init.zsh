@@ -31,6 +31,8 @@ alias df='df -h'
 # --- Tools & Shortcuts ---
 alias cm='chezmoi'
 alias nlt='lsof -n -P -i TCP -s TCP:LISTEN'
+alias tf='terraform'
+alias tg='terragrunt'
 
 # --- Git ---
 alias g='git'

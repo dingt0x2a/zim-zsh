@@ -14,7 +14,8 @@
 
 zmodule ${ZIM_ZSH_DIR}/modules/pre-zim
 zmodule ${ZIM_ZSH_DIR}/modules/homebrew
-
+zmodule ohmyzsh/ohmyzsh --root plugins/terraform --fpath .
+zmodule dingt0x2a/zsh-terragrunt-plugin
 # ------------------------------------------------------------------------------
 # 2. Core Zimfw modules
 # ------------------------------------------------------------------------------
