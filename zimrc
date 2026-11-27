@@ -1,0 +1,67 @@
+# ==============================================================================
+# Zimfw module manifest (referenced via ZIM_CONFIG_FILE)
+# ==============================================================================
+#
+# Intentional omissions to avoid conflicts with custom configuration:
+#   - utility : defines ls/ll/l/la/lt/lr/lc/grep/df aliases that conflict with eza/bat/rg
+#   - git     : defines 100+ G* aliases not needed alongside custom git aliases
+#   - prompt  : duration-info / git-info / prompt-pwd / asciiship (using starship instead)
+#
+
+# ------------------------------------------------------------------------------
+# 1. Pre-Zim bootstrap (runs before environment / input / completion)
+# ------------------------------------------------------------------------------
+
+zmodule ${ZIM_ZSH_DIR}/modules/pre-zim
+zmodule ${ZIM_ZSH_DIR}/modules/homebrew
+
+# ------------------------------------------------------------------------------
+# 2. Core Zimfw modules
+# ------------------------------------------------------------------------------
+
+# Generic Zsh options and history defaults
+zmodule environment
+
+# Terminal keybindings & automatic zsh-history-substring-search key wiring
+zmodule input
+
+# Optional: set terminal tab/window title automatically
+# zmodule termtitle
+
+# ------------------------------------------------------------------------------
+# 3. Completion setup & definitions (must be loaded BEFORE `completion`)
+# ------------------------------------------------------------------------------
+
+zmodule ${ZIM_ZSH_DIR}/modules/pre-completion
+zmodule zsh-users/zsh-completions --fpath src
+zmodule dingt0x2a/kck --fpath functions --source kck.plugin.zsh
+
+# Smart compinit with mtime-checked dumpfile compilation
+zmodule completion
+zmodule ${ZIM_ZSH_DIR}/modules/post-completion
+
+# ------------------------------------------------------------------------------
+# 4. Feature modules (add migrated modules here, before interactive plugins)
+# ------------------------------------------------------------------------------
+zmodule ${ZIM_ZSH_DIR}/modules/aliases
+zmodule ${ZIM_ZSH_DIR}/modules/functions
+zmodule ${ZIM_ZSH_DIR}/modules/fzf
+zmodule ${ZIM_ZSH_DIR}/modules/zoxide
+zmodule ${ZIM_ZSH_DIR}/modules/starship
+zmodule ${ZIM_ZSH_DIR}/modules/kubectl
+#   zmodule ${ZIM_ZSH_DIR}/modules/kubectl --if-command starship
+
+# ------------------------------------------------------------------------------
+# 5. Interactive enhancements (strict order: highlighting -> history-search -> autosuggest)
+# ------------------------------------------------------------------------------
+
+# zmodule jeffreytse/zsh-vi-mode
+zmodule zdharma-continuum/fast-syntax-highlighting
+zmodule zsh-users/zsh-history-substring-search
+zmodule zsh-users/zsh-autosuggestions
+
+# ------------------------------------------------------------------------------
+# 6. Post-Zim final overrides
+# ------------------------------------------------------------------------------
+
+zmodule ${ZIM_ZSH_DIR}/modules/post-zim
