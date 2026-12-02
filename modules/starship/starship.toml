@@ -2,7 +2,7 @@
 
 add_newline = true
 
-format = "${env_var.MY_REMOTE_IP}$directory$os$git_branch$git_status$nodejs$rust$golang$php\n$character"
+format = "$python${env_var.MY_REMOTE_IP}$directory$os$git_branch$git_status$nodejs$rust$golang$php\n$character"
 
 scan_timeout = 10      # 默认 30ms，调低可防止深层目录扫描拖慢提示符
 command_timeout = 200  # 默认 500ms，防止某个慢命令（如远程 k8s/git）卡住回车
@@ -26,8 +26,8 @@ Macos   = ""
 
 [directory]
 format            = "[$path](cyan) "
-truncation_length = 4
-truncate_to_repo  = true
+truncation_length = 0
+truncate_to_repo  = false
 
 [git_branch]
 symbol = ""
@@ -64,6 +64,10 @@ format = "[$symbol $version](cyan) "
 [php]
 symbol = ""
 format = "[$symbol $version](purple) "
+
+[python]
+symbol = ""
+format = "[$symbol( $version)( \\($virtualenv\\))](yellow) "
 
 [character]
 success_symbol = "[❯](green)"
