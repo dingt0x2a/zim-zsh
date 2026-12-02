@@ -8,9 +8,6 @@ fi
 
 (( $+commands[fzf] )) || return 0
 
-# Disable fzf Ctrl-R history widget (must be set before sourcing key-bindings)
-export FZF_CTRL_R_COMMAND=""
-
 # 1. 按平台优先级加载 shell 集成（补全与快捷键）
 if [[ -d "${HOME}/.local/share/fzf/shell" ]]; then
   source "${HOME}/.local/share/fzf/shell/completion.zsh"
@@ -108,11 +105,5 @@ fi
 
 export FZF_ALT_C_OPTS="--bind 'ctrl-/:toggle-preview' --preview '${_fzf_ls_cmd} -1F -- {}'"
 
-# Fallback for older fzf versions that ignore FZF_CTRL_R_COMMAND=""
-if [[ "$(bindkey '^R' 2>/dev/null)" == *fzf-history-widget* ]]; then
-  bindkey -M emacs '^R' history-incremental-search-backward
-  bindkey -M viins '^R' history-incremental-search-backward
-  bindkey -M vicmd '^R' vi-history-search-backward
-fi
 
 unset _fzf_fd_cmd _fzf_bat_cmd _fzf_ls_cmd
